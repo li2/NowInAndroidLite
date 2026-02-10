@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test_and_apk:
-    name: "Local tests and APKs"
+  test_and_lint:
+    name: "Local tests, lint, assemble builds"
     runs-on: ubuntu-latest
 
     permissions:

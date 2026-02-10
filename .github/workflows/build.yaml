@@ -51,15 +51,6 @@ jobs:
       - name: Run local tests
         run: ./gradlew testDevDebug
 
-      - name: Build all build type and flavor permutations
-        run: ./gradlew :app:assemble -PminifyWithR8=false
-
-      - name: Upload build outputs (APKs)
-        uses: actions/upload-artifact@v4
-        with:
-          name: APKs
-          path: '**/build/outputs/apk/**/*.apk'
-
       - name: Upload JVM local results (XML)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -77,19 +68,28 @@ jobs:
           name: lint-reports
           path: '**/build/reports/lint-results-*.html'
 
-      - name: Upload lint reports (SARIF) for app module
-        if: ${{ !cancelled() && hashFiles('app/**/*.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@v3
-        with:
-          sarif_file: './app/'
-          category: app
+#      - name: Upload lint reports (SARIF) for app module
+#        if: ${{ !cancelled() && hashFiles('app/**/*.sarif') != '' }}
+#        uses: github/codeql-action/upload-sarif@v3
+#        with:
+#          sarif_file: './app/'
+#          category: app
+#
+#      - name: Upload lint reports (SARIF) for lint module
+#        if: ${{ !cancelled() && hashFiles('lint/**/*.sarif') != '' }}
+#        uses: github/codeql-action/upload-sarif@v3
+#        with:
+#          sarif_file: './lint/'
+#          category: lint
 
-      - name: Upload lint reports (SARIF) for lint module
-        if: ${{ !cancelled() && hashFiles('lint/**/*.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@v3
+      - name: Build all build type and flavor permutations
+        run: ./gradlew :app:assemble -PminifyWithR8=false
+
+      - name: Upload build outputs (APKs)
+        uses: actions/upload-artifact@v4
         with:
-          sarif_file: './lint/'
-          category: lint
+          name: APKs
+          path: '**/build/outputs/apk/**/*.apk'
 
       - name: Check badging
         run: ./gradlew :app:checkProdReleaseBadging

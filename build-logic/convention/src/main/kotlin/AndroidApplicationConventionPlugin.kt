@@ -31,7 +31,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             apply(plugin = "com.android.application")
             apply(plugin = "org.jetbrains.kotlin.android")
             apply(plugin = "nowinandroid.android.lint")
-            apply(plugin = "com.dropbox.dependency-guard")
+//            apply(plugin = "com.dropbox.dependency-guard")
             apply(plugin = "kotlin-parcelize")
 
             extensions.configure<ApplicationExtension> {

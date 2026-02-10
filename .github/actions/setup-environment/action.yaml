@@ -15,13 +15,13 @@ inputs:
 runs:
   using: "composite"
   steps:
+#    - name: Checkout Code
+#      uses: actions/checkout@v4
+
     - name: Mask Gradle encryption key
       shell: bash
       run: |
         echo "::add-mask::${{ inputs.gradle-encryption-key }}"
-
-    - name: Checkout Code
-      uses: actions/checkout@v4
 
     - name: Copy CI gradle.properties
       shell: bash
